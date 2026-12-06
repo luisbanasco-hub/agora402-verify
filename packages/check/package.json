@@ -1,0 +1,63 @@
+{
+  "name": "@agora402/check",
+  "version": "0.1.0",
+  "description": "Check before you pay: compare each x402 402 against Agora402's measured price and payee, sealed in Bitcoin, so your agent doesn't pay a hijacked or changed endpoint.",
+  "license": "MIT",
+  "author": "Agora402 (https://agora402.com)",
+  "homepage": "https://agora402.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luisbanasco-hub/agora402-verify.git",
+    "directory": "packages/check"
+  },
+  "bugs": "mailto:contact@agora402.com",
+  "keywords": [
+    "x402",
+    "402",
+    "mcp",
+    "agents",
+    "ai-agents",
+    "payments",
+    "agentic-payments",
+    "security",
+    "agora402"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "test": "vitest run"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

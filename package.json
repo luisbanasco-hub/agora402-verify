@@ -1,0 +1,20 @@
+{
+  "name": "agora402-verify",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://agora402.com/verify",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luisbanasco-hub/agora402-verify.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/check"
+  ],
+  "scripts": {
+    "test": "node --test test/vectors.test.mjs && npm test --workspace packages/check"
+  }
+}

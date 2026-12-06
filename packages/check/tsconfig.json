@@ -1,0 +1,23 @@
+{
+  // Build of @agora402/check. Web Crypto and fetch only: no Node types, so nothing Node-only slips in
+  // (it has to run in Node, Deno, Bun, browsers and edge runtimes). `scripts/build.mjs` runs it twice:
+  // ESM into dist/esm and CommonJS into dist/cjs.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "types": [],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": false,
+    "isolatedModules": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "declaration": true,
+    "sourceMap": false,
+    "rootDir": "src",
+    "outDir": "dist/esm",
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
