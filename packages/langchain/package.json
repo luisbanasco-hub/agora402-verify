@@ -1,0 +1,65 @@
+{
+  "name": "@agora402/langchain",
+  "version": "0.1.0",
+  "description": "Agora402 tools for LangChain JS: check_x402_payment (should I pay this x402 402?) and find_x402_service (search measured x402 services). Read-only: never touches money or keys.",
+  "license": "MIT",
+  "author": "Agora402 (https://agora402.com)",
+  "homepage": "https://agora402.com/integrations",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luisbanasco-hub/agora402-verify.git",
+    "directory": "packages/langchain"
+  },
+  "bugs": "mailto:contact@actavia.tech",
+  "keywords": [
+    "x402",
+    "402",
+    "langchain",
+    "langchainjs",
+    "agents",
+    "ai-agents",
+    "tools",
+    "payments",
+    "agentic-payments",
+    "agora402"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@agora402/check": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@langchain/core": "^1.0.0"
+  },
+  "devDependencies": {
+    "@langchain/core": "1.5.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

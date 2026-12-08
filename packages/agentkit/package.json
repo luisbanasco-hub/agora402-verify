@@ -1,0 +1,67 @@
+{
+  "name": "@agora402/agentkit",
+  "version": "0.1.0",
+  "description": "Agora402 action provider for Coinbase AgentKit: checks every x402 402 before the agent pays it (blocks a hijacked or changed payTo), plus check_x402_payment and find_x402_service. Read-only: never touches money or keys.",
+  "license": "MIT",
+  "author": "Agora402 (https://agora402.com)",
+  "homepage": "https://agora402.com/integrations",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luisbanasco-hub/agora402-verify.git",
+    "directory": "packages/agentkit"
+  },
+  "bugs": "mailto:contact@actavia.tech",
+  "keywords": [
+    "x402",
+    "402",
+    "agentkit",
+    "coinbase",
+    "cdp",
+    "agents",
+    "ai-agents",
+    "tools",
+    "payments",
+    "agentic-payments",
+    "agora402"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@agora402/check": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@coinbase/agentkit": "^0.10.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@coinbase/agentkit": "0.10.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

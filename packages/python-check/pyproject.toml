@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agora402-check"
+version = "0.1.0"
+description = "Check before you pay: compare each x402 402 against Agora402's measured price and payee, sealed in Bitcoin, so your agent doesn't pay a hijacked or changed endpoint."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Actavia LLC", email = "contact@actavia.tech" }]
+keywords = ["x402", "402", "agents", "ai-agents", "payments", "agentic-payments", "security", "agora402", "mcp"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+httpx = ["httpx>=0.24"]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://agora402.com"
+Source = "https://github.com/luisbanasco-hub/agora402-verify/tree/main/packages/python-check"
+Changelog = "https://github.com/luisbanasco-hub/agora402-verify/blob/main/packages/python-check/CHANGELOG.md"
+Documentation = "https://agora402.com/integrations"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agora402_check"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/agora402_check", "README.md", "LICENSE", "CHANGELOG.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-p no:cacheprovider"
