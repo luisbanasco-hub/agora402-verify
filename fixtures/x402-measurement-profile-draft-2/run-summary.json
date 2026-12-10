@@ -1,0 +1,109 @@
+{
+  "note": "Counts only. The 8,516 observations behind them are not published here; each one is a line of the sealed run below, so they can be published later and checked against this root.",
+  "run": "c-20261209T032004Z",
+  "merkle_root": "ac5fa4ef709d8b7436e4ee5202d6eb17c7238637df268a7dfbc1f3f225856555",
+  "closing_line_sha256": "9db60052715fb4fb4f77ef269d4e6915f40242ef7d784ed83f797a140da0cc9c",
+  "reducer": "summarizeHttp() of x402 PR #4563 at 1ccf03d25784d16736bd1da6ad25fba79c3ed14d, unmodified",
+  "method": {
+    "id": "x402-http-envelope/draft-2",
+    "request_method": "GET",
+    "timeout_ms": 8000,
+    "redirects": "manual",
+    "retries": 0,
+    "payment_expected": true
+  },
+  "summary": {
+    "schema": "x402-http-envelope/draft-2",
+    "size": 8516,
+    "checks": [
+      {
+        "id": "x402.availability",
+        "level": "passive",
+        "checked": 8515,
+        "failed": 226,
+        "not_measured": 1,
+        "coverage": "partial"
+      },
+      {
+        "id": "x402.challenge-correctness",
+        "level": "passive",
+        "checked": 7958,
+        "failed": 4059,
+        "not_measured": 558,
+        "coverage": "partial"
+      }
+    ],
+    "terms_source": "mixed",
+    "terms_source_counts": {
+      "header": 2059,
+      "body": 8,
+      "both": 1840,
+      "none": 665,
+      "unobserved": 3944
+    },
+    "terms_conflicts": 1
+  },
+  "availability": {
+    "fail:connection": 134,
+    "pass:http_response": 8289,
+    "fail:timeout": 92,
+    "not_measured:capture_unavailable": 1
+  },
+  "challenge_correctness": {
+    "not_measured:no_http_response": 226,
+    "fail:header_field_issues": 609,
+    "fail:status_not_402": 3386,
+    "pass:canonical_header_core_readable": 3899,
+    "not_measured:header_unavailable": 331,
+    "fail:header_absent": 64,
+    "not_measured:capture_unavailable": 1
+  },
+  "status": {
+    "200": 21,
+    "301": 3,
+    "308": 46,
+    "400": 36,
+    "401": 3,
+    "402": 4903,
+    "403": 2686,
+    "404": 226,
+    "406": 1,
+    "410": 198,
+    "500": 3,
+    "502": 13,
+    "503": 133,
+    "520": 1,
+    "530": 16,
+    "null": 227
+  },
+  "hosts": {
+    "population": 1037,
+    "answering_403": 411
+  },
+  "header_field_issues": {
+    "-": 7907,
+    "accepts[].amount": 579,
+    "x402Version,resource.url,accepts[].amount": 11,
+    "resource.url": 12,
+    "x402Version,resource.url": 3,
+    "accepts[].amount,accepts[].maxTimeoutSeconds": 4
+  },
+  "terms_agreement": {
+    "unobserved": 3944,
+    "not_comparable": 2732,
+    "match": 1839,
+    "conflict": 1
+  },
+  "resource_url_matches_request": {
+    "null": 4617,
+    "true": 3655,
+    "false": 244
+  },
+  "mapping": {
+    "no_response_error": "tiempo_agotado -> timeout; error_de_red -> connection (the probe does not split dns/tls/connection)",
+    "redacted_402": "outcome response, status 402, header and body unobserved: the stored object was redacted, so it is not the captured bytes",
+    "answered_on_retry": "outcome unavailable: the pinned method has retries 0",
+    "non_402": "header and body unobserved: the probe keeps the full response only for a 402"
+  },
+  "signed_with_production_key": true
+}

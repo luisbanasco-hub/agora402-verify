@@ -1,0 +1,182 @@
+[
+  {
+    "url": "https://shelf.thirdmade.net/probe/page-meta",
+    "class": "fail:connection | not_measured:no_http_response | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 134
+  },
+  {
+    "url": "https://stumble.vimabrosta.com/v1/watches/standard",
+    "class": "fail:timeout | not_measured:no_http_response | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 92
+  },
+  {
+    "url": "https://api.mcpgarden.com/v1/bandi",
+    "class": "not_measured:capture_unavailable | not_measured:capture_unavailable | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 1
+  },
+  {
+    "url": "https://antiren.pp.ua/x402/weather",
+    "class": "pass:http_response | fail:header_absent | header absent | body core_readable | terms body | not_comparable",
+    "captures_in_class_in_run": 4
+  },
+  {
+    "url": "https://api.strale.io/x402/lei-lookup",
+    "class": "pass:http_response | fail:header_absent | header absent | body field_issues | terms none | not_comparable",
+    "captures_in_class_in_run": 60
+  },
+  {
+    "url": "https://coinsbridge.online/v1/crypto/price",
+    "class": "pass:http_response | fail:header_field_issues | header field_issues | accepts[].amount | body field_issues | terms none | not_comparable | body!=header",
+    "captures_in_class_in_run": 58
+  },
+  {
+    "url": "https://pay.edge-agents.ai/v1/services/macro-sg-current-account",
+    "class": "pass:http_response | fail:header_field_issues | header field_issues | accepts[].amount | body field_issues | terms none | not_comparable | body==header",
+    "captures_in_class_in_run": 521
+  },
+  {
+    "url": "https://leadsuperstore.net/api/a2a/x402/audit",
+    "class": "pass:http_response | fail:header_field_issues | header field_issues | accepts[].amount,accepts[].maxTimeoutSeconds | body core_readable | terms body | not_comparable | body!=header",
+    "captures_in_class_in_run": 4
+  },
+  {
+    "url": "https://stipend.sh/api/directories",
+    "class": "pass:http_response | fail:header_field_issues | header field_issues | resource.url | body field_issues | terms none | not_comparable | body!=header",
+    "captures_in_class_in_run": 6
+  },
+  {
+    "url": "https://stipend.sh/api/buy",
+    "class": "pass:http_response | fail:header_field_issues | header field_issues | resource.url | body field_issues | terms none | not_comparable | body==header",
+    "captures_in_class_in_run": 6
+  },
+  {
+    "url": "https://api.agentexec.dev/v1/intent/execute",
+    "class": "pass:http_response | fail:header_field_issues | header field_issues | x402Version,resource.url | body field_issues | terms none | not_comparable | body==header",
+    "captures_in_class_in_run": 3
+  },
+  {
+    "url": "https://earn-your-right.run402.com/api/url-to-markdown",
+    "class": "pass:http_response | fail:header_field_issues | header field_issues | x402Version,resource.url,accepts[].amount | body field_issues | terms none | not_comparable | body!=header",
+    "captures_in_class_in_run": 9
+  },
+  {
+    "url": "https://remote-jobs-api.tten.no/x402/jobs",
+    "class": "pass:http_response | fail:header_field_issues | header field_issues | x402Version,resource.url,accepts[].amount | body field_issues | terms none | not_comparable | body==header",
+    "captures_in_class_in_run": 2
+  },
+  {
+    "url": "https://anansidata.xyz/datasets",
+    "class": "pass:http_response | fail:status_not_402 | status 200 | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 21
+  },
+  {
+    "url": "https://pro-api.coingecko.com/simple/price",
+    "class": "pass:http_response | fail:status_not_402 | status 301 | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 3
+  },
+  {
+    "url": "https://api.magentlab.com/api/calc/pf_ratio",
+    "class": "pass:http_response | fail:status_not_402 | status 308 | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 46
+  },
+  {
+    "url": "https://www.farmdash.one/api/v1/agent/balances",
+    "class": "pass:http_response | fail:status_not_402 | status 400 | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 36
+  },
+  {
+    "url": "https://api.mangrovedeveloper.ai/api/v1/crypto-assets/symbols",
+    "class": "pass:http_response | fail:status_not_402 | status 401 | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 3
+  },
+  {
+    "url": "https://api.l50automation.com/property/area",
+    "class": "pass:http_response | fail:status_not_402 | status 403 | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 2686
+  },
+  {
+    "url": "https://agentshield.live/issn",
+    "class": "pass:http_response | fail:status_not_402 | status 404 | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 226
+  },
+  {
+    "url": "https://grader-al6bxcngia-ue.a.run.app/mcp",
+    "class": "pass:http_response | fail:status_not_402 | status 406 | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 1
+  },
+  {
+    "url": "https://x402.donnyautomation.com/price",
+    "class": "pass:http_response | fail:status_not_402 | status 410 | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 198
+  },
+  {
+    "url": "https://x402.charliemorrison.dev/audit",
+    "class": "pass:http_response | fail:status_not_402 | status 500 | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 3
+  },
+  {
+    "url": "https://signals.agenttrustapi.com/v1/regime/BTC",
+    "class": "pass:http_response | fail:status_not_402 | status 502 | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 13
+  },
+  {
+    "url": "https://ai-data-marketplace-1042299154756.us-central1.run.app/api/v1/evm_block",
+    "class": "pass:http_response | fail:status_not_402 | status 503 | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 133
+  },
+  {
+    "url": "https://archtools.dev/v1/tools/crypto-fear-greed",
+    "class": "pass:http_response | fail:status_not_402 | status 520 | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 1
+  },
+  {
+    "url": "https://pay.kenwardai.my.id/v1/settlement",
+    "class": "pass:http_response | fail:status_not_402 | status 530 | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 16
+  },
+  {
+    "url": "https://twitter.use.x402atlas.com/user-details",
+    "class": "pass:http_response | not_measured:header_unavailable | header unavailable | body unavailable | terms unobserved | unobserved",
+    "captures_in_class_in_run": 331
+  },
+  {
+    "url": "https://stabletravel.dev/api/flightaware/flights/UAL123",
+    "class": "pass:http_response | pass:canonical_header_core_readable | header core_readable | body absent | terms header | not_comparable | resource_url_matches_request true",
+    "captures_in_class_in_run": 30
+  },
+  {
+    "url": "https://agent.zbang.net/api/paid/radar/targets",
+    "class": "pass:http_response | pass:canonical_header_core_readable | header core_readable | body core_readable | terms both | conflict | body!=header | resource_url_matches_request true",
+    "captures_in_class_in_run": 1
+  },
+  {
+    "url": "https://pathmint.edge.report/v1/messari-gate",
+    "class": "pass:http_response | pass:canonical_header_core_readable | header core_readable | body core_readable | terms both | match | body!=header | resource_url_matches_request false",
+    "captures_in_class_in_run": 39
+  },
+  {
+    "url": "https://toolrail.dev/cl/feriados",
+    "class": "pass:http_response | pass:canonical_header_core_readable | header core_readable | body core_readable | terms both | match | body!=header | resource_url_matches_request true",
+    "captures_in_class_in_run": 869
+  },
+  {
+    "url": "https://streamsage.news/api/public/feed.json",
+    "class": "pass:http_response | pass:canonical_header_core_readable | header core_readable | body core_readable | terms both | match | body==header | resource_url_matches_request false",
+    "captures_in_class_in_run": 31
+  },
+  {
+    "url": "https://agpay.shveik.dev/x402/deal",
+    "class": "pass:http_response | pass:canonical_header_core_readable | header core_readable | body core_readable | terms both | match | body==header | resource_url_matches_request true",
+    "captures_in_class_in_run": 900
+  },
+  {
+    "url": "https://api.sirenic.eu/v1/entreprise/552032534/dossier",
+    "class": "pass:http_response | pass:canonical_header_core_readable | header core_readable | body field_issues | terms header | not_comparable | body!=header | resource_url_matches_request false",
+    "captures_in_class_in_run": 174
+  },
+  {
+    "url": "https://1gateway.dev/v1/geo/satellite",
+    "class": "pass:http_response | pass:canonical_header_core_readable | header core_readable | body field_issues | terms header | not_comparable | body!=header | resource_url_matches_request true",
+    "captures_in_class_in_run": 1855
+  }
+]

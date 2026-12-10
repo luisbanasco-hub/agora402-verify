@@ -1,0 +1,3 @@
+single-get: evaluate() valid; verifyHttpRecord() {"verdict":"reproduced","scope":"two_unpaid_http_checks_only"}; checks [["x402.availability",1,0],["x402.challenge-correctness",1,0]]; terms_source both
+single-post: evaluate() valid; verifyHttpRecord() {"verdict":"not_evaluated","reason":"definition_missing"}; checks [["x402.availability",1,0],["x402.challenge-correctness",1,0]]; terms_source both
+branches: evaluate() valid; verifyHttpRecord() {"verdict":"reproduced","scope":"two_unpaid_http_checks_only"}; checks [["x402.availability",35,2],["x402.challenge-correctness",32,24]]; terms_source mixed

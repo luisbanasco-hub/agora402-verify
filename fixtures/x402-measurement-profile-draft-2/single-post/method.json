@@ -1,0 +1,10 @@
+{
+  "id": "agora402-sondeo/v3#post-declared",
+  "request_method": "POST",
+  "request_body": "{}",
+  "request_content_type": "application/json",
+  "timeout_ms": 8000,
+  "redirects": "manual",
+  "retries": 0,
+  "payment_expected": true
+}

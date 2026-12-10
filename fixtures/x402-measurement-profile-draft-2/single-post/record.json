@@ -1,0 +1,71 @@
+{
+  "summary": "Agora402: the same resource probed by POST, the method its own 402 declares. draft-2 defines no POST method, so the reducer does not evaluate it.",
+  "signed_with": "did:web:agora402.com#llave-1",
+  "pointer": {
+    "uri": "https://raw.githubusercontent.com/luisbanasco-hub/agora402-verify/main/fixtures/x402-measurement-profile-draft-2/single-post/record.json",
+    "sha256": "08b09922c9f061338422839d968353e9ee3fc75ec64f02c41163f5578f8f42af"
+  },
+  "record": {
+    "profile": "x402-measurement-profile/draft-2",
+    "kid": "did:web:agora402.com#llave-1",
+    "definition": {
+      "probe_level": "unpaid_request",
+      "unit": "resource",
+      "population": {
+        "uri": "https://raw.githubusercontent.com/luisbanasco-hub/agora402-verify/main/fixtures/x402-measurement-profile-draft-2/single-post/population.json",
+        "sha256": "ae09c94da409fa73deabdcb2923ff68f0fffa11c4e4c5ba45c0a8bada08e7394",
+        "size": 1
+      },
+      "as_of": "2026-12-09T03:21:05Z",
+      "terms_source": "both",
+      "method": {
+        "uri": "https://raw.githubusercontent.com/luisbanasco-hub/agora402-verify/main/fixtures/x402-measurement-profile-draft-2/single-post/method.json",
+        "sha256": "e53ed15f8f9caf453e7110fba7602565fec3cadbdd0c2a1419a3e081b9141ff6"
+      },
+      "observations": {
+        "uri": "https://raw.githubusercontent.com/luisbanasco-hub/agora402-verify/main/fixtures/x402-measurement-profile-draft-2/single-post/observations.json",
+        "sha256": "a68b15e842dc4a1c1c599248dd9e8286b232df4e41a7b84d5f8a3eb7a7fc1cc8"
+      }
+    },
+    "checks": [
+      {
+        "id": "x402.availability",
+        "level": "passive",
+        "checked": 1,
+        "failed": 0
+      },
+      {
+        "id": "x402.challenge-correctness",
+        "level": "passive",
+        "checked": 1,
+        "failed": 0
+      }
+    ],
+    "not_measured": [
+      {
+        "id": "x402.payto-nonzero",
+        "level": "passive"
+      },
+      {
+        "id": "x402.replay-protection",
+        "level": "permissioned"
+      },
+      {
+        "id": "x402.settle-idempotency",
+        "level": "permissioned"
+      },
+      {
+        "id": "x402.payto-key-storage",
+        "level": "permissioned"
+      }
+    ],
+    "signature": "ed25519:3wCiDmNBBSMZRjFsr48eUoK0jDfxL6mGicfpfSVgz0xsj9CeXfXEQn/jgqmzGeDQMYMTX/PtfSDztDlsiDagCA=="
+  },
+  "expect": {
+    "verdict": "valid"
+  },
+  "replay_expect": {
+    "verdict": "not_evaluated",
+    "reason": "definition_missing"
+  }
+}
