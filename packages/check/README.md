@@ -1,10 +1,24 @@
 # @agora402/check
 
+Agora402 is agora402.com; its packages are published under the `@agora402` scope. The unscoped npm package `agora402` is a different project.
+
 **Check before you pay.** Agora402 compares each x402 `402` against the measured price and payee, sealed in Bitcoin, so your agent doesn't pay a hijacked or changed endpoint.
 
 ```sh
 npm install @agora402/check
 ```
+
+Node 20+, Deno, Bun, browsers and edge runtimes; ESM and CommonJS; zero runtime dependencies.
+
+## Quick start
+
+```ts
+import { checkBeforePaying } from '@agora402/check'
+const { decision, reasons } = await checkBeforePaying(url, paymentRequired) // the 402 as received
+if (decision !== 'yes') throw new Error(`not paying: ${reasons.map((r) => r.code).join(', ')}`)
+```
+
+`decision` is `'no'`, `'review'` or `'yes'`; `reasons` say why (`[{ code, decision, message }]`). To check every 402 your x402 client sees, wrap its `fetch` instead (below). Other frameworks: [agora402.com/integrations](https://agora402.com/integrations).
 
 ## Why
 
@@ -60,7 +74,7 @@ Agents that speak MCP can ask the same question as a tool. Agora402's server is 
 { "mcpServers": { "agora402": { "type": "http", "url": "https://agora402.com/mcp" } } }
 ```
 
-Tell the agent to call `conviene_pagar` with `{ url, requerimiento_402 }` before paying, and not to pay on `no`. If the agent pays through its own code (an MCP server that wraps an x402 client), put `withPaymentCheck` under that client as above.
+Tell the agent to call `should_i_pay` with `{ url, payment_required }` before paying, and not to pay on `no`. (The Spanish name `conviene_pagar` still answers, as an alias.) If the agent pays through its own code (an MCP server that wraps an x402 client), put `withPaymentCheck` under that client as above.
 
 ## Online or offline
 
@@ -88,8 +102,14 @@ The list is signed with Agora402's Ed25519 key, published at [/.well-known/agora
 | `keys` | Agora402's published key | keys accepted for the list signature |
 | `list` | — | offline: a list you already downloaded |
 | `baseUrl` | `https://agora402.com` | |
+| `paidFetch` | — | online: a fetch that can pay, used only if Agora402 answers 402 |
+| `client` | `@agora402/check/<version>` | the name sent in `agora402-cliente` |
 
-Each result is `{ decision, reasons: [{ code, decision, message }], mode, url, details }`. Codes: `payee_changed`, `payee_sanctioned`, `service_suspended` (no); `price_increased`, `payee_changed_recently`, `unknown_endpoint`, `no_payable_options`, `no_reference`, `unusual_option`, `service_inactive`, `list_expired`, `list_unavailable`, `agora402_unreachable`, `request_rejected` (review).
+Each result is `{ decision, reasons: [{ code, decision, message }], mode, url, details }`, plus `fallback` when an online check was answered from the signed list.
+
+**If Agora402 ever limits or charges for online checks.** Today the online check is free. If Agora402 answers `429` (too many checks) or `402` (payment required), the checker falls back to the signed list on its own (`mode: 'offline'`) and says why in `fallback` (`rate_limited` or `payment_required`, with `retryAfter` when sent); if the list is not usable either, `review` as always, never `yes`. Optional: pass `paidFetch` (a fetch that can pay, e.g. the bare x402-wrapped fetch, not one wrapped with `withPaymentCheck`) and a `402` is retried once through it; a `429` is never paid. The package still never sees keys or signatures.
+
+**Client name.** Online checks and list downloads send the header `agora402-cliente: @agora402/check/<version>` (or your `client` option, e.g. your integration's name). It names software only: never a wallet, a user or an address. Codes: `payee_changed`, `payee_sanctioned`, `service_suspended` (no); `price_increased`, `payee_changed_recently`, `unknown_endpoint`, `no_payable_options`, `no_reference`, `unusual_option`, `service_inactive`, `list_expired`, `list_unavailable`, `agora402_unreachable`, `request_rejected` (review).
 
 ## Limits
 
@@ -97,5 +117,11 @@ Each result is `{ decision, reasons: [{ code, decision, message }], mode, url, d
 - Endpoints Agora402 never measured are `review` (`unknown_endpoint`).
 - Offline mode does not check anchoring: today the signed list is not anchored in a public log, so its signature proves Agora402 issued it, not that every client got the same one. Every construction, and a dependency-free script that checks the probe's sealed runs, are on [agora402.com/verify](https://agora402.com/verify) and in [agora402-verify](https://github.com/luisbanasco-hub/agora402-verify).
 - Agora402 holds no money: every payment goes straight from your agent to the seller.
+
+## Links
+
+- Every framework (Vercel AI SDK, LangChain, AgentKit, Python, MCP): [agora402.com/integrations](https://agora402.com/integrations)
+- Source, specification and test vectors: [github.com/luisbanasco-hub/agora402-verify](https://github.com/luisbanasco-hub/agora402-verify/tree/main/packages/check)
+- Changes: [CHANGELOG.md](CHANGELOG.md)
 
 MIT · [agora402.com](https://agora402.com)

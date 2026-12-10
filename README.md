@@ -14,6 +14,61 @@ of that yourself:
 | The exact constructions: canonical JSON, hash chain, Merkle tree, probe runs and closings, OpenTimestamps, signed list, published key, URL normalization | [`SPEC.md`](SPEC.md) — the same text as https://agora402.com/verify |
 | Real recorded test vectors: one complete sealed probe run confirmed in Bitcoin block 979017, a service's published measurements, a signed list and the key that signed it | [`vectors/`](vectors/) |
 | `@agora402/check`: check each x402 402 against the signed list before your agent pays | [`packages/check/`](packages/check/) |
+| The source of the other published packages: `@agora402/ai-sdk`, `@agora402/langchain`, `@agora402/agentkit` (npm) and `agora402-check` (Python) | [`packages/`](packages/) — how to use each: https://agora402.com/integrations |
+| Runnable agent examples (Vercel AI SDK, LangChain JS and Python, OpenAI Agents SDK JS and Python, Pydantic AI, Coinbase AgentKit, plain Python, MCP): one file each, none pays or holds a key | [`examples/`](examples/) |
+| A remote, read-only MCP server for agents, with no key and nothing to install | `https://agora402.com/mcp` — see [Connect the MCP server](#connect-the-mcp-server) |
+
+## Connect the MCP server
+
+Agora402 runs a remote MCP server at `https://agora402.com/mcp`: Streamable HTTP, no API key, no
+sign-up, nothing to install or build. Every tool it lists only reads and declares
+`readOnlyHint: true`. They search and compare measured x402 services, and `should_i_pay` checks the
+URL and the 402 your agent received against what the unpaid probe measured for that endpoint.
+Nothing in it pays, signs or touches a wallet.
+
+**Any MCP client.** Add one remote server with this URL and the Streamable HTTP transport. Most
+clients take a JSON entry like this one; the name of the transport field and its value vary by
+client (`"type": "http"`, `"streamableHttp"`…), so use the one your client documents:
+
+```json
+{
+  "mcpServers": {
+    "agora402": { "type": "http", "url": "https://agora402.com/mcp" }
+  }
+}
+```
+
+**Cline.** In the MCP Servers panel open **Remote Servers**, set **Server Name** to `agora402`,
+**Server URL** to `https://agora402.com/mcp`, **Transport Type** to **Streamable HTTP**, and press
+**Add Server**. Or, under **Configure** → **Configure MCP Servers**, add this to
+`cline_mcp_settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "agora402": {
+      "type": "streamableHttp",
+      "url": "https://agora402.com/mcp",
+      "disabled": false
+    }
+  }
+}
+```
+
+Keep `"type": "streamableHttp"`: Cline reads an entry that has a `url` and no `type` as the legacy
+SSE transport, which this server does not use.
+
+**Before your agent pays an x402 API**, have it call `should_i_pay` with the URL and the 402 it
+received, and not pay when the verdict is `no`. A good first call is `search_services` with
+`{"query": "weather", "limit": 5}`.
+
+To see the tools without any client:
+
+```sh
+curl -s https://agora402.com/mcp \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
+```
 
 ## Verify any claim
 
@@ -34,6 +89,11 @@ node agora402-verify.mjs list list.json --did did.json --url https://humanmirror
 
 # any OpenTimestamps proof of a SHA-256
 node agora402-verify.mjs ots <sha256> <file.ots>
+
+# a signed download of «The state of x402» (JSON, CSV or the daily series) against the key in did.json
+curl -sO https://agora402.com/state-of-x402-series.csv
+curl -sO https://agora402.com/state-of-x402.sig.json
+node agora402-verify.mjs download state-of-x402-series.csv --sig state-of-x402.sig.json --did did.json
 ```
 
 The last line is the verdict: `VERIFIED · verificado` (exit 0), `NOT VERIFIED · no verificado`

@@ -114,3 +114,46 @@ function pathFor(hs, i) {
   }
   return path(i, hs).map((b) => b.toString('hex'))
 }
+
+// Since 7 Dec 2026 a probe run also carries catalog lines (`listado`, `alta`, `baja`, with their own
+// Merkle root in a `sondeo/v2` closing) and `robots` lines. Built here by hand, with the same
+// constructions as above, so anyone can redo it.
+test('a run with catalog and robots lines verifies; a closing that leaves a catalog line out does not', async () => {
+  const { verifyRun, lineHash, GENESIS } = await import('../agora402-verify.mjs')
+  const build = (inRoot, version = 'sondeo/v2', extra = null) => {
+    let head = GENESIS
+    const lines = []
+    const add = (o) => {
+      const line = canonical({ ...o, anterior: head })
+      lines.push(line)
+      head = lineHash(line)
+      return head
+    }
+    const listado = add({ v: 'sondeo/v2', tipo: 'listado', corrida: 'c1', en: '2026-12-07T09:20:00.000Z', altas: 1, bajas: 1, usado: true })
+    const alta = add({ v: 'sondeo/v2', tipo: 'alta', listado, endpoint_id: 'e2' })
+    const baja = add({ v: 'sondeo/v2', tipo: 'baja', listado, endpoint_id: 'e0' })
+    add({ v: 'sondeo/v3', tipo: 'robots', corrida: 'c1', host: 'seller.example', texto_sha256: null })
+    if (extra) add(extra)
+    const m1 = add({ v: 'sondeo/v3', tipo: 'medicion', corrida: 'c1', endpoint_id: 'e1', estado: 402 })
+    const m2 = add({ v: 'sondeo/v3', tipo: 'medicion', corrida: 'c1', endpoint_id: 'e2', estado: 402 })
+    const catalog = [listado, alta, baja].slice(0, inRoot)
+    const closing = { v: version, tipo: 'cierre', corrida: 'c1', en: '2026-12-07T09:58:00.000Z', mediciones: 2, raiz: merkleRoot([m1, m2]), cierre_anterior: GENESIS }
+    add(version === 'sondeo/v2' ? { ...closing, catalogo: catalog.length, raiz_catalogo: merkleRoot(catalog) } : closing)
+    return lines
+  }
+  const good = await verifyRun(build(3), null)
+  assert.deepEqual(good.errors, [])
+  assert.equal(good.measurements, 2)
+  assert.equal(good.catalog, 3)
+  assert.equal(good.robots, 1)
+
+  const short = await verifyRun(build(2), null)
+  assert.ok(short.errors.some((e) => /says 2 catalog lines and there are 3/.test(e)), short.errors.join('\n'))
+  assert.ok(short.errors.some((e) => /catalog Merkle root mismatch/.test(e)), short.errors.join('\n'))
+
+  const old = await verifyRun(build(3, 'sondeo/v1'), null)
+  assert.ok(old.errors.some((e) => /leaves 3 catalog lines without a root/.test(e)), old.errors.join('\n'))
+
+  const unknown = await verifyRun(build(3, 'sondeo/v2', { v: 'sondeo/v9', tipo: 'otra' }), null)
+  assert.ok(unknown.errors.some((e) => /unknown type otra/.test(e)), unknown.errors.join('\n'))
+})

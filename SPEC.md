@@ -25,6 +25,8 @@ curl -s https://agora402.com/.well-known/did.json > did.json
 node agora402-verify.mjs list list.json --did did.json --url <url>
 # any OpenTimestamps proof of a SHA-256:
 node agora402-verify.mjs ots <sha256> <file.ots>
+# a signed download of «The state of x402» (the JSON, the CSV or the daily series, with the signature file linked on /state-of-x402) against the published key:
+node agora402-verify.mjs download state-of-x402-series.csv --sig state-of-x402.sig.json --did did.json
 ```
 
 ### Canonical JSON

@@ -8,6 +8,7 @@
 //   node agora402-verify.mjs measurement <answer.json> [--headers <file.json> | --offline] [--allow-pending]
 //   node agora402-verify.mjs list <signed-list.json[.gz]> --did <did.json> [--at <ISO date>] [--url <url>]
 //   node agora402-verify.mjs ots <sha256 hex> <file.ots> [--headers <file.json> | --offline]
+//   node agora402-verify.mjs download <file> --sig <state-of-x402.sig.json> --did <did.json> [--path </public/path>]
 //   node agora402-verify.mjs url <url>
 //
 // The last line is the verdict: «VERIFIED · verificado» (exit 0), or «NOT VERIFIED · no verificado»
@@ -258,6 +259,8 @@ export async function verifyRun(lines, otsBytes, opts = {}) {
   let head = opts.previous ?? null
   let previousClosing = opts.previousClosing ?? null
   const leaves = []
+  const catalogLeaves = []
+  let robots = 0
   let closing = null
   lines.forEach((line, n) => {
     let o
@@ -282,7 +285,11 @@ export async function verifyRun(lines, otsBytes, opts = {}) {
     head = h
     if (closing) errors.push(`line ${n + 1}: there are lines after the closing`)
     if (o.tipo === 'medicion') leaves.push(h)
+    // Catalog lines (what the listing held, added or dropped) have their own Merkle root in the closing.
+    else if (o.tipo === 'listado' || o.tipo === 'alta' || o.tipo === 'baja') catalogLeaves.push(h)
     else if (o.tipo === 'cierre') closing = { line, hash: h, o }
+    // `robots` (what a host's robots.txt said) and `nota` are covered by the chain, not by a root.
+    else if (o.tipo === 'robots') robots++
     else if (o.tipo !== 'nota') errors.push(`line ${n + 1}: unknown type ${o.tipo}`)
   })
   if (!closing) errors.push('the file has no closing line (tipo "cierre")')
@@ -291,11 +298,19 @@ export async function verifyRun(lines, otsBytes, opts = {}) {
     const root = merkleRoot(leaves)
     if (closing.o.raiz !== root) errors.push(`Merkle root mismatch: closing says ${closing.o.raiz}, recomputed ${root}`)
     if (previousClosing !== null && closing.o.cierre_anterior !== previousClosing) errors.push('the closing does not point to the previous closing')
+    // A `sondeo/v2` closing also commits to the catalog lines of the run: how many, and their Merkle root.
+    if (closing.o.v === 'sondeo/v2') {
+      if (closing.o.catalogo !== catalogLeaves.length) errors.push(`the closing says ${closing.o.catalogo} catalog lines and there are ${catalogLeaves.length}`)
+      const catalogRoot = merkleRoot(catalogLeaves)
+      if (closing.o.raiz_catalogo !== catalogRoot) errors.push(`catalog Merkle root mismatch: closing says ${closing.o.raiz_catalogo}, recomputed ${catalogRoot}`)
+    } else if (catalogLeaves.length > 0) errors.push(`a ${closing.o.v} closing leaves ${catalogLeaves.length} catalog lines without a root`)
   }
   const seal = closing && otsBytes ? await checkOts(closing.hash, otsBytes, opts) : { status: 'error', detail: 'no .ots given (--ots)' }
   return {
     lines: lines.length,
     measurements: leaves.length,
+    catalog: catalogLeaves.length,
+    robots,
     closing: closing ? { hash: closing.hash, root: closing.o.raiz, at: closing.o.en, previous: closing.o.cierre_anterior } : null,
     seal,
     errors,
@@ -376,6 +391,34 @@ export function verifyList(answer, did, opts = {}) {
   return { rows: rows.length, root, kid: header.kid, validUntil: new Date(content.validUntil * 1000).toISOString(), match, errors, notes }
 }
 
+/**
+ * A signed download (the «state of x402» files): SHA-256 of the file's exact bytes == `carga.archivos[path]`,
+ * and the detached JWS — base64url(canonical({alg, kid})) + "." + base64url(canonical(carga)) + "." + firma —
+ * verifies with the key of `kid` in did.json.
+ */
+export function verifyDownload(bytes, sig, did, path) {
+  const errors = []
+  const hashes = sig?.carga?.archivos ?? {}
+  const digest = hex(sha256(bytes))
+  if (!(path in hashes)) errors.push(`the signature does not cover ${path} (it covers ${Object.keys(hashes).join(', ') || 'nothing'})`)
+  else if (hashes[path] !== digest) errors.push(`SHA-256 of the file is ${digest}, the signature says ${hashes[path]} for ${path}`)
+  const f = sig?.firma
+  if (!f) {
+    errors.push(`not signed (firmada: ${sig?.firmada ?? 'missing'})`)
+    return { path, digest, kid: null, errors }
+  }
+  if (f.alg !== 'EdDSA') errors.push(`JWS alg is ${f.alg}, expected EdDSA`)
+  const method = (did.verificationMethod ?? []).find((v) => v.id === f.kid)
+  if (!method) errors.push(`kid ${f.kid} is not in did.json`)
+  else {
+    const h = Buffer.from(canonical({ alg: f.alg, kid: f.kid })).toString('base64url')
+    const p = Buffer.from(canonical(sig.carga)).toString('base64url')
+    const key = createPublicKey({ key: method.publicKeyJwk, format: 'jwk' })
+    if (!verifySignature(null, Buffer.from(`${h}.${p}`), key, Buffer.from(f.firma, 'base64url'))) errors.push('Ed25519 signature does not verify with the key in did.json')
+  }
+  return { path, digest, kid: f.kid, errors }
+}
+
 // ----------------------------------------------------------------------------------------------
 // Command line
 // ----------------------------------------------------------------------------------------------
@@ -423,7 +466,7 @@ export async function main(argv) {
   if (cmd === 'run' && pos[0]) {
     const lines = readMaybeGz(pos[0]).toString('utf8').split('\n').filter((l) => l.length > 0)
     const r = await verifyRun(lines, flags.ots ? readFileSync(flags.ots) : null, { ...opts, previous: flags.previous ?? null, previousClosing: flags['previous-closing'] ?? null })
-    console.log(`run: ${r.lines} lines, ${r.measurements} measurements, chain and canonical JSON checked`)
+    console.log(`run: ${r.lines} lines, ${r.measurements} measurements${r.catalog ? `, ${r.catalog} catalog lines` : ''}, chain and canonical JSON checked`)
     if (r.closing) console.log(`closing ${r.closing.hash} at ${r.closing.at}, Merkle root ${r.closing.root}`)
     console.log(`seal: ${r.seal.status} — ${r.seal.detail}`)
     errors.push(...r.errors)
@@ -446,6 +489,11 @@ export async function main(argv) {
     const s = await checkOts(pos[0], readFileSync(pos[1]), opts)
     console.log(`seal: ${s.status} — ${s.detail}`)
     sealOutcome(s, errors, incomplete, !!flags['allow-pending'])
+  } else if (cmd === 'download' && pos[0] && flags.sig && flags.did) {
+    const path = flags.path ?? `/${pos[0].split(/[\\/]/).pop()}`
+    const r = verifyDownload(readFileSync(pos[0]), readJson(flags.sig), readJson(flags.did), path)
+    console.log(`download ${r.path}: SHA-256 ${r.digest}${r.kid ? `, signed by ${r.kid}` : ''}`)
+    errors.push(...r.errors)
   } else if (cmd === 'url' && pos[0]) {
     console.log(`with query:    ${urlKey(pos[0], true)}`)
     console.log(`without query: ${urlKey(pos[0], false)}`)

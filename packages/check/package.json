@@ -10,7 +10,7 @@
     "url": "git+https://github.com/luisbanasco-hub/agora402-verify.git",
     "directory": "packages/check"
   },
-  "bugs": "mailto:contact@agora402.com",
+  "bugs": "mailto:contact@actavia.tech",
   "keywords": [
     "x402",
     "402",
@@ -43,7 +43,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=20"

@@ -3,11 +3,16 @@
 // is built here with node:crypto, independently of the package, so the package's verifier is checked
 // against a second implementation (Agora402's own test suite also checks it against the platform's implementation).
 import { createHash, generateKeyPairSync, sign } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
   AGORA402_PUBLIC_KEY,
   checkBeforePaying,
+  CLIENT_HEADER,
   createChecker,
+  DEFAULT_CLIENT,
+  PACKAGE_VERSION,
+  runCheckTool,
   PaymentBlocked,
   verifyList,
   withPaymentCheck,
@@ -325,5 +330,70 @@ describe('guards for x402 clients', () => {
     expect(signed).toEqual([])
     expect(await run(v1('1500', PAY_A))).toEqual({ status: 200, data: 'paid' })
     expect(signed).toHaveLength(1)
+  })
+})
+
+describe('if Agora402 ever answers 402 or 429', () => {
+  // A fake Agora402 that limits the online check but still serves the signed list.
+  const limited = (status: 402 | 429, extra: Record<string, string> = {}) =>
+    fakeAgora402((p) => (p === '/v1/lista-firmada' ? json(signedList()) : new Response(JSON.stringify({ error: 'x' }), { status, headers: { 'content-type': 'application/json', ...extra } })))
+
+  it('falls back to the signed list and says why, for 402 and for 429', async () => {
+    for (const status of [402, 429] as const) {
+      const s = limited(status, { 'retry-after': '120' })
+      const c = createChecker({ fetch: s.fetch, keys: [KEY.key], now: () => NOW })
+      const ok = await c.check(URL_A, v2('1500', PAY_A))
+      expect(ok).toMatchObject({ decision: 'yes', mode: 'offline', fallback: { status, reason: status === 402 ? 'payment_required' : 'rate_limited', retryAfter: 120 } })
+      // The list still blocks what it should block.
+      expect((await c.check(URL_A, v2('1500', PAY_B))).decision).toBe('no')
+      expect(s.calls.map((x) => x.path)).toContain('/v1/lista-firmada')
+    }
+  })
+
+  it('never yes when the list is not usable either', async () => {
+    const s = fakeAgora402(() => json({ error: 'x' }, 402))
+    const r = await createChecker({ fetch: s.fetch, keys: [KEY.key], now: () => NOW }).check(URL_A, v2('1500', PAY_A))
+    expect(r).toMatchObject({ decision: 'review', mode: 'offline', reasons: [{ code: 'list_unavailable' }], fallback: { status: 402 } })
+  })
+
+  it('with paidFetch, a 402 is retried once through it; if that fails too, the list answers', async () => {
+    const plain = limited(402)
+    const paid = fakeAgora402(() => json(answer('si')))
+    const r = await createChecker({ fetch: plain.fetch, paidFetch: paid.fetch, keys: [KEY.key], now: () => NOW }).check(URL_A, v2('1500', PAY_A))
+    expect(r).toMatchObject({ decision: 'yes', mode: 'online' })
+    expect(r.fallback).toBeUndefined()
+    expect(paid.calls).toHaveLength(1)
+    const broke = fakeAgora402(() => json({ error: 'x' }, 402))
+    const r2 = await createChecker({ fetch: plain.fetch, paidFetch: broke.fetch, keys: [KEY.key], now: () => NOW }).check(URL_A, v2('1500', PAY_A))
+    expect(r2).toMatchObject({ decision: 'yes', mode: 'offline', fallback: { reason: 'payment_required' } })
+    // A 429 is never paid.
+    const rl = limited(429)
+    const never = fakeAgora402(() => json(answer('si')))
+    await createChecker({ fetch: rl.fetch, paidFetch: never.fetch, keys: [KEY.key], now: () => NOW }).check(URL_A, v2('1500', PAY_A))
+    expect(never.calls).toEqual([])
+  })
+
+  it('the tool result carries the reason; other errors are still review', async () => {
+    const s = limited(429)
+    const t = await runCheckTool({ url: URL_A, paymentRequired: v2('1500', PAY_A) }, { fetch: s.fetch, keys: [KEY.key], now: () => NOW })
+    expect(t).toMatchObject({ decision: 'yes', mode: 'offline' })
+    expect(t.fallback).toMatch(/signed list/)
+    const r = await checkBeforePaying(URL_A, v2('1500', PAY_A), { fetch: async () => json({}, 503) })
+    expect(r.fallback).toBeUndefined()
+    expect(r.decision).toBe('review')
+  })
+
+  it('declares the client by name only, and the version matches package.json', async () => {
+    const seen: (string | null)[] = []
+    const f: typeof fetch = async (_i, init) => {
+      seen.push(new Headers(init?.headers).get(CLIENT_HEADER))
+      return json(answer('si'))
+    }
+    await createChecker({ fetch: f }).check(URL_A, v2('1500', PAY_A))
+    await createChecker({ fetch: f, client: 'My-Wallet/2.1' }).check(URL_A, v2('1500', PAY_A))
+    await createChecker({ fetch: f, client: 'not a name; drop table' }).check(URL_A, v2('1500', PAY_A))
+    expect(seen).toEqual([DEFAULT_CLIENT, 'my-wallet/2.1', DEFAULT_CLIENT])
+    const pj = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string }
+    expect(PACKAGE_VERSION).toBe(pj.version)
   })
 })
