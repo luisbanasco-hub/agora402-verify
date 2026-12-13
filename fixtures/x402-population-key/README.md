@@ -190,3 +190,9 @@ as `fetch` returned it from `headers.get()`, and `cuerpo` is the body.
 
 The captures are public responses of public servers to an unpaid request. Each was read before it was
 included; none carries personal data or a credential.
+
+## Live echoed-spelling witness (added after the run)
+
+The sealed run has no clean echoed-spelling pair. `live-echo-witness/` adds one, reported in the PR 4563 thread by the gate's operator and reproduced independently by Agora402: `GET https://minia2a.uk/x402/x402-ip-info` and `GET https://minia2a.uk/x402/ip-info`, no payment. Both answer 402; the decoded `PAYMENT-REQUIRED` documents (sha256 in `witness.json`) differ in exactly one leaf, `resource.url`, which echoes the requested spelling. Same offer, so `alias`.
+
+It is a live capture, not a sealed-run row: it has no inclusion proof and is not counted in `run-aggregates.json`. Reproduce it with the two GETs; the gate may change.
