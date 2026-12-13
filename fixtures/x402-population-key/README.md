@@ -195,4 +195,4 @@ included; none carries personal data or a credential.
 
 The sealed run has no clean echoed-spelling pair. `live-echo-witness/` adds one, reported in the PR 4563 thread by the gate's operator and reproduced independently by Agora402: `GET https://minia2a.uk/x402/x402-ip-info` and `GET https://minia2a.uk/x402/ip-info`, no payment. Both answer 402; the decoded `PAYMENT-REQUIRED` documents (sha256 in `witness.json`) differ in exactly one leaf, `resource.url`, which echoes the requested spelling. Same offer, so `alias`.
 
-It is a live capture, not a sealed-run row: it has no inclusion proof and is not counted in `run-aggregates.json`. Reproduce it with the two GETs; the gate may change.
+It is a live capture, not a sealed-run row: it has no inclusion proof and is not counted in `run-aggregates.json`. Reproduce it with `node live-echo-witness/reproduce.mjs`, which repeats the two GETs, decodes, flattens and diffs, so the claim is re-derived rather than matched against a frozen digest. `witness.json` keeps both request paths, the exact commands and the UTC capture time. The gate may change: a later difference means the evidence is stale, not wrong.
