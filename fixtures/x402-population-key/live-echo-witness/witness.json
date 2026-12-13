@@ -1,0 +1,26 @@
+{
+  "what": "Live echoed-spelling witness: one same-origin gate answering two spellings of one id. Captured by Agora402 after the sealed run, so it is NOT part of run c-20261213T032008Z and has no inclusion proof.",
+  "captured_at": "2026-12-13T16:33:53Z",
+  "method": "GET, no payment, no retries",
+  "captures": [
+    {
+      "url": "https://minia2a.uk/x402/x402-ip-info",
+      "status": 402,
+      "decoded_payment_required_bytes": 3359,
+      "sha256": "9b2b9b93c1186c38782c497938c2f9f055c88a875d07a35a9d91dbf4d743453d",
+      "file": "x402-ip-info.payment-required.json"
+    },
+    {
+      "url": "https://minia2a.uk/x402/ip-info",
+      "status": 402,
+      "decoded_payment_required_bytes": 3354,
+      "sha256": "074041bee196aef228556ff5440cb372999bf97defb6dd04c97772152517b13f",
+      "file": "ip-info.payment-required.json"
+    }
+  ],
+  "leaves": 97,
+  "differing_leaves": [
+    "/resource/url"
+  ],
+  "reading": "Exactly one leaf differs (resource.url echoes the requested spelling); payTo, network, asset, amount, description, tags and serviceName are equal: same offer, alias."
+}
