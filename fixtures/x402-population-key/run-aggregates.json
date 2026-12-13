@@ -1,0 +1,57 @@
+{
+ "note": "Counts over the whole run. They are aggregates of the run and cannot be recomputed from the 23 captures of this directory: the 8,390 stored 402 objects behind them are not published here. Each one is named by a line of the same sealed run, so any of them can be published later and checked against the same root.",
+ "run": "c-20261213T032008Z",
+ "merkle_root": "352948a0a0c029381c8c4353c37bcfce6eafc2f9e27f5d3b31d4c1de7d710589",
+ "closing_line_sha256": "be770a168b7818cab7d89766b15eb158e3ebefaad1ceaa83fe86cc6301652dc9",
+ "measurements": 14372,
+ "answered_402": 8390,
+ "stored_objects_redacted": 523,
+ "redaction": "The probe replaces anything that looks like a credential before storing a 402. 523 of the 8,390 stored objects were changed that way. They are counted below as stored; `redacted` says how many of each row they are. No capture of the sample is one of them.",
+
+ "under_the_rules_of_this_fixture": {
+  "how": "classify() and decide() of check.py over the 8,390 stored objects: the document is read from PAYMENT-REQUIRED, and from the body only when that header is absent or unreadable. check.mjs gives the same result for every one of them. For this table the canonical call is looked up in the whole run, not in the sample.",
+  "document_read_from": {"header": 8316, "body": 72, "none": 2},
+  "rows": [
+   {"comparison": "identical", "verdict": "identical", "count": 8084, "hosts": 811, "redacted": 506},
+   {"comparison": "other_scheme", "verdict": "alias", "reason": "id_witness", "count": 33, "hosts": 7, "redacted": 1},
+   {"comparison": "other_path", "verdict": "alias", "reason": "document_witness", "count": 3, "hosts": 2, "redacted": 0},
+   {"comparison": "other_path", "verdict": "not_decided", "reason": "canonical_call_not_in_run", "count": 125, "hosts": 13, "redacted": 1},
+   {"comparison": "other_host", "verdict": "not_decided", "reason": "forwarded_or_mismatch_needs_listing", "count": 94, "hosts": 17, "redacted": 12},
+   {"comparison": "not_measured", "verdict": "not_measured", "reason": "v2_no_resource_url", "count": 25, "hosts": 7, "redacted": 0},
+   {"comparison": "not_measured", "verdict": "not_measured", "reason": "no_version", "count": 23, "hosts": 6, "redacted": 1},
+   {"comparison": "not_measured", "verdict": "not_measured", "reason": "no_document", "count": 2, "hosts": 2, "redacted": 2},
+   {"comparison": "not_measured", "verdict": "not_measured", "reason": "named_url_unreadable", "count": 1, "hosts": 1, "redacted": 0}
+  ],
+  "mismatch_decided_from_the_run": 0,
+  "of_the_128_other_path": {"route_template_on_one_side": 80, "route_template_hosts": 5},
+  "of_the_94_other_host": {"same_name_in_punycode_and_unicode": 12},
+  "of_the_51_not_measured": {"with_accepts_and_a_payto_string": 27},
+  "no_capture_in_the_run_for": ["trailing slash as the only difference", "relative resource.url", "a listed endpoint that declares a query", "v1 without accepts[].resource", "a document witness that fails", "an unredacted 402 with no readable document"]
+ },
+
+ "as_published": {
+  "where": "x402-foundation/x402 PR #4563, three comments by luisbanasco-hub on 13 December 2026",
+  "reading": "These counts were obtained reading the document from the response body only. The PAYMENT-REQUIRED header was not read. A v2 body carrying `resource` as a bare string was read as naming that string, 'domains' are distinct hosts, and a difference of scheme alone was counted with the other-path row. Under that reading the counts of the second and third comment below were recomputed exactly from the sealed run; those of the first comment were not recomputed.",
+  "why_they_differ": "Of the 2,734 the body-only reading left unmeasured, 2,697 carry in PAYMENT-REQUIRED a document that declares a version and has accepts[] with a payTo. x402 v2 puts the challenge in that header; the body is the server's to define.",
+  "first_comment": {
+   "identical": {"count": 4821, "domains": 411},
+   "same_host_and_path_trailing_slash_or_query": {"count": 69, "domains": 13},
+   "same_host_other_path": {"count": 45, "domains": 9},
+   "other_host": {"count": 56, "domains": 8},
+   "relative_resource_url": {"count": 104, "domains": 3},
+   "no_top_level_resource_url": {"count": 3225, "v1_with_resource_in_accepts": 759, "v2_without_it": 234, "no_version": 2231}
+  },
+  "second_comment": {
+   "identical": {"count": 5529, "domains": 523},
+   "same_host_other_path": {"count": 68, "domains": 13},
+   "other_host": {"count": 58, "domains": 9},
+   "not_measured": {"count": 2734, "no_version": 2315, "v2_without_resource": 234, "v1_without_accepts_resource": 116, "no_readable_document": 69},
+   "unreadable_request_url": 1
+  },
+  "third_comment": {
+   "not_measured_with_accepts_and_parseable_payto": 408,
+   "not_measured_dark_on_both_axes": {"count": 2326, "no_readable_document": 69, "no_accepts_or_no_usable_payto": 2257},
+   "other_path_with_named_path_in_population": {"count": 3, "fail_document_witness": 2, "pass_with_equal_payto": 1}
+  }
+ }
+}
