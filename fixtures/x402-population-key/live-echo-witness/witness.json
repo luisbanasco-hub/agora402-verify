@@ -8,19 +8,32 @@
       "status": 402,
       "decoded_payment_required_bytes": 3359,
       "sha256": "9b2b9b93c1186c38782c497938c2f9f055c88a875d07a35a9d91dbf4d743453d",
-      "file": "x402-ip-info.payment-required.json"
+      "file": "x402-ip-info.payment-required.json",
+      "request_path": "/x402/x402-ip-info",
+      "command": "curl -s -D - -o /dev/null 'https://minia2a.uk/x402/x402-ip-info'"
     },
     {
       "url": "https://minia2a.uk/x402/ip-info",
       "status": 402,
       "decoded_payment_required_bytes": 3354,
       "sha256": "074041bee196aef228556ff5440cb372999bf97defb6dd04c97772152517b13f",
-      "file": "ip-info.payment-required.json"
+      "file": "ip-info.payment-required.json",
+      "request_path": "/x402/ip-info",
+      "command": "curl -s -D - -o /dev/null 'https://minia2a.uk/x402/ip-info'"
     }
   ],
   "leaves": 97,
   "differing_leaves": [
     "/resource/url"
   ],
-  "reading": "Exactly one leaf differs (resource.url echoes the requested spelling); payTo, network, asset, amount, description, tags and serviceName are equal: same offer, alias."
+  "reading": "Exactly one leaf differs (resource.url echoes the requested spelling); payTo, network, asset, amount, description, tags and serviceName are equal: same offer, alias.",
+  "procedure": [
+    "GET both spellings, no payment header, no retries.",
+    "Expect HTTP 402 on both.",
+    "Decode the PAYMENT-REQUIRED header (base64) to JSON.",
+    "Flatten each document to leaves (JSON pointer -> value).",
+    "Diff the leaves: the claim holds if the only differing leaf is /resource/url and accepts[] (payTo, amount, asset, network), resource.description, resource.tags and serviceName are equal.",
+    "The sha256 values record what was seen at captured_at; a later capture can differ (the seller may rotate payTo, price or text) and then the evidence is stale, not wrong. Re-derive with reproduce.mjs instead of matching the digest."
+  ],
+  "reproduce": "node reproduce.mjs"
 }
