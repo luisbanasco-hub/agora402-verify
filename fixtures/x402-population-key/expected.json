@@ -1,0 +1,37 @@
+{
+ "note": "Expected classification of the 23 captures in sample.json, written by hand from the captures before check.mjs and check.py existed. The checkers recompute every member below and fail on any difference.",
+ "captures": {
+  "minia2a-doubled-prefix": {"source": "header", "x402_version": 2, "named_url": "https://minia2a.uk/x402/x402-uuid", "comparison": "identical", "verdict": "identical", "reason": null},
+  "header-only-empty-body": {"source": "header", "x402_version": 2, "named_url": "https://mungi.qd.je/v1/x402-audit", "comparison": "identical", "verdict": "identical", "reason": null},
+  "query-not-declared": {"source": "header", "x402_version": 2, "named_url": "https://horizonpulse.dev/api/funding-report?id=2026-10-26-sofr-iorb-funding-stress", "comparison": "identical", "verdict": "identical", "reason": null},
+  "v1-accepts-resource": {"source": "body", "x402_version": 1, "named_url": "https://mugenradio.com/api/x402/wav/dusk-rain", "comparison": "identical", "verdict": "identical", "reason": null},
+  "header-absolute-body-relative": {"source": "header", "x402_version": 2, "named_url": "https://api.maxwellinternational.ai/v1/direct/professional-services/profile", "comparison": "identical", "verdict": "identical", "reason": null},
+  "template-in-challenge": {"source": "header", "x402_version": 2, "named_url": "https://api.freestylevault.com/v1/quarters/[quarter]/changes", "comparison": "other_path", "verdict": "not_decided", "reason": "canonical_call_not_in_sample"},
+  "template-in-listing": {"source": "header", "x402_version": 2, "named_url": "https://x402-factory.com/v1/aviation/delay-risk/BNA", "comparison": "other_path", "verdict": "not_decided", "reason": "canonical_call_not_in_sample"},
+  "weather-air": {"source": "header", "x402_version": 2, "named_url": "https://weather.cyberwarex.com/current", "comparison": "other_path", "verdict": "alias", "reason": "document_witness", "canonical_call": "weather-current", "document_minus_url": "equal", "pay_to": "equal"},
+  "weather-current": {"source": "header", "x402_version": 2, "named_url": "https://weather.cyberwarex.com/current", "comparison": "identical", "verdict": "identical", "reason": null},
+  "weather-weather": {"source": "header", "x402_version": 2, "named_url": "https://weather.cyberwarex.com/forecast", "comparison": "other_path", "verdict": "alias", "reason": "document_witness", "canonical_call": "weather-forecast", "document_minus_url": "equal", "pay_to": "equal"},
+  "weather-forecast": {"source": "header", "x402_version": 2, "named_url": "https://weather.cyberwarex.com/forecast", "comparison": "identical", "verdict": "identical", "reason": null},
+  "screen-mcp": {"source": "header", "x402_version": 2, "named_url": "https://x402.rendraputra.dev/screen", "comparison": "other_path", "verdict": "alias", "reason": "document_witness", "canonical_call": "screen-screen", "document_minus_url": "equal", "pay_to": "equal"},
+  "screen-screen": {"source": "header", "x402_version": 2, "named_url": "https://x402.rendraputra.dev/screen", "comparison": "identical", "verdict": "identical", "reason": null},
+  "v1-other-path": {"source": "body", "x402_version": 1, "named_url": "https://x402.holoworld.com/api/buy-nft", "comparison": "other_path", "verdict": "not_decided", "reason": "canonical_call_not_in_sample"},
+  "other-host-idn": {"source": "header", "x402_version": 2, "named_url": "https://fragrance.soñora.com/api/v1/collections", "comparison": "other_host", "verdict": "not_decided", "reason": "forwarded_or_mismatch_needs_listing"},
+  "other-host-deploy": {"source": "header", "x402_version": 2, "named_url": "https://kestrova-api.onrender.com/honeypot-check", "comparison": "other_host", "verdict": "not_decided", "reason": "forwarded_or_mismatch_needs_listing"},
+  "other-scheme": {"source": "header", "x402_version": 2, "named_url": "http://businessdayapi.com/v1/check", "comparison": "other_scheme", "verdict": "alias", "reason": "id_witness"},
+  "no-version": {"source": "body", "x402_version": null, "named_url": null, "comparison": "not_measured", "verdict": "not_measured", "reason": "no_version"},
+  "v2-no-resource-url": {"source": "header", "x402_version": 2, "named_url": null, "comparison": "not_measured", "verdict": "not_measured", "reason": "v2_no_resource_url"},
+  "named-url-unreadable": {"source": "header", "x402_version": 2, "named_url": "digital-energy-rpc", "comparison": "not_measured", "verdict": "not_measured", "reason": "named_url_unreadable"},
+  "uniform-signals": {"source": "header", "x402_version": 2, "named_url": "https://api.cabalspy.xyz/v1/signals", "comparison": "identical", "verdict": "identical", "reason": null},
+  "uniform-wallets": {"source": "header", "x402_version": 2, "named_url": "https://api.cabalspy.xyz/v1/wallets", "comparison": "identical", "verdict": "identical", "reason": null},
+  "uniform-tokens-stats": {"source": "header", "x402_version": 2, "named_url": "https://api.cabalspy.xyz/v1/tokens/stats", "comparison": "identical", "verdict": "identical", "reason": null}
+ },
+ "document_pairs": [
+  {"a": "uniform-signals", "b": "uniform-wallets", "decoded_bytes": "different", "document_minus_url": "equal", "pay_to": "equal"},
+  {"a": "uniform-signals", "b": "uniform-tokens-stats", "decoded_bytes": "different", "document_minus_url": "equal", "pay_to": "equal"},
+  {"a": "uniform-wallets", "b": "uniform-tokens-stats", "decoded_bytes": "different", "document_minus_url": "equal", "pay_to": "equal"},
+  {"a": "weather-air", "b": "weather-current", "decoded_bytes": "identical", "document_minus_url": "equal", "pay_to": "equal"},
+  {"a": "weather-weather", "b": "weather-forecast", "decoded_bytes": "identical", "document_minus_url": "equal", "pay_to": "equal"},
+  {"a": "weather-current", "b": "weather-forecast", "decoded_bytes": "different", "document_minus_url": "different", "pay_to": "equal"},
+  {"a": "screen-mcp", "b": "screen-screen", "decoded_bytes": "identical", "document_minus_url": "equal", "pay_to": "equal"}
+ ]
+}

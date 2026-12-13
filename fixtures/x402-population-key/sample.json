@@ -1,0 +1,163 @@
+[
+ {
+  "id": "minia2a-doubled-prefix",
+  "request_method": "GET",
+  "url": "https://minia2a.uk/x402/x402-uuid",
+  "object_sha256": "ff0e51a3ee5ac0ca51f3460de586a94f9e2727adb7777c2db1ece11c94e2e2d1",
+  "exercises": "The doubled spelling /x402/x402-<id> that the thread names, on the gate its operator describes as echoing the request spelling into resource.url. Header and body carry the same document."
+ },
+ {
+  "id": "header-only-empty-body",
+  "request_method": "GET",
+  "url": "https://mungi.qd.je/v1/x402-audit",
+  "object_sha256": "5b5190be56bfc0652c9a25142db3326b92e4c0c901c0b723ec16ee6a201cf53c",
+  "exercises": "The body is {} and the whole challenge is in PAYMENT-REQUIRED: the document is read from the header first."
+ },
+ {
+  "id": "query-not-declared",
+  "request_method": "GET",
+  "url": "https://horizonpulse.dev/api/funding-report",
+  "object_sha256": "d33ef2c3529c65caacd28591aafd5e941ba8be6f08f4aa28a1c768c7366a755d",
+  "exercises": "resource.url carries a query the listed endpoint does not declare: the query is not compared."
+ },
+ {
+  "id": "v1-accepts-resource",
+  "request_method": "GET",
+  "url": "https://mugenradio.com/api/x402/wav/dusk-rain",
+  "object_sha256": "29abe0516397240342e2d59e41685a9eaf1357218f83cb7b0239408f211bd233",
+  "exercises": "x402Version 1, no PAYMENT-REQUIRED header, no top-level resource: the URL is read from accepts[].resource in the body."
+ },
+ {
+  "id": "header-absolute-body-relative",
+  "request_method": "GET",
+  "url": "https://api.maxwellinternational.ai/v1/direct/professional-services/profile",
+  "object_sha256": "f7f0bc2789dac187bb16f589451a4de0e865b030cadc67a0da6e584113f24a5e",
+  "exercises": "The header names an absolute resource.url; the body of the same response carries \"resource\" as a bare relative string. Read from the header, nothing relative is left to resolve."
+ },
+ {
+  "id": "template-in-challenge",
+  "request_method": "GET",
+  "url": "https://api.freestylevault.com/v1/quarters/2026-Q2/changes",
+  "object_sha256": "5fe6435db963538ee1c639473ae9f46b146163b8cc66a1963e445eb3417131f4",
+  "exercises": "The listing publishes a concrete path (/v1/quarters/2026-Q2/changes) and the challenge names its route template (/v1/quarters/[quarter]/changes)."
+ },
+ {
+  "id": "template-in-listing",
+  "request_method": "GET",
+  "url": "https://x402-factory.com/v1/aviation/delay-risk/:iata",
+  "object_sha256": "caa2f0ec1d7c7320a355672d76958eeace0f7d19809e396b90e0a404f0ae3352",
+  "exercises": "The reverse: the listing publishes the route template (/v1/aviation/delay-risk/:iata) and the challenge names a concrete path (/BNA)."
+ },
+ {
+  "id": "weather-air",
+  "request_method": "GET",
+  "url": "https://weather.cyberwarex.com/air",
+  "object_sha256": "69d52fc900120ade90f9f22d6319c45ff765d9fa7c62a6d41d9bec7aec4288e7",
+  "exercises": "Same host, other path (/air names /current), and the named path is also in the run: both witnesses can be evaluated."
+ },
+ {
+  "id": "weather-current",
+  "request_method": "GET",
+  "url": "https://weather.cyberwarex.com/current",
+  "object_sha256": "f115caab7054d7e3d648821bb81f387fb7f18131982d19d748f327ad15a0d512",
+  "exercises": "The canonical call for weather-air."
+ },
+ {
+  "id": "weather-weather",
+  "request_method": "GET",
+  "url": "https://weather.cyberwarex.com/weather",
+  "object_sha256": "0632a640349a151f1d88b864b87c8809a8608b6fbbe37eb5ca2045b60f603018",
+  "exercises": "Same host, other path (/weather names /forecast), named path also in the run."
+ },
+ {
+  "id": "weather-forecast",
+  "request_method": "GET",
+  "url": "https://weather.cyberwarex.com/forecast",
+  "object_sha256": "cd31baab6b37b8a56993491e505f30b7a64c06ee61e3a1b11a294c0ef7ac3297",
+  "exercises": "The canonical call for weather-weather. With weather-current it shows that this gate serves two different documents."
+ },
+ {
+  "id": "screen-mcp",
+  "request_method": "GET",
+  "url": "https://x402.rendraputra.dev/mcp",
+  "object_sha256": "55aca34fdcbf229d7ebdf5a0f5df2986d99187dfe0d84e49ee87f01e7607de8c",
+  "exercises": "Same host, other path (/mcp names /screen), named path also in the run; the two stored 402 objects are the same bytes."
+ },
+ {
+  "id": "screen-screen",
+  "request_method": "GET",
+  "url": "https://x402.rendraputra.dev/screen",
+  "object_sha256": "55aca34fdcbf229d7ebdf5a0f5df2986d99187dfe0d84e49ee87f01e7607de8c",
+  "exercises": "The canonical call for screen-mcp."
+ },
+ {
+  "id": "v1-other-path",
+  "request_method": "GET",
+  "url": "https://x402.holoworld.com/api/mint",
+  "object_sha256": "70072d469069f03fc289603eb3db0a740a86b3a9e5121db39a89381d212e8f49",
+  "exercises": "x402Version 1 read from accepts[].resource, naming another path (/api/mint names /api/buy-nft) that the run does not probe."
+ },
+ {
+  "id": "other-host-idn",
+  "request_method": "GET",
+  "url": "https://fragrance.xn--soora-pta.com/api/v1/collections",
+  "object_sha256": "babdd91e1a5b879fc7e109d5ed3df300b52766ebbe5a623b5a7e3c72b9e1d5b9",
+  "exercises": "The request host is the punycode form (xn--soora-pta) and resource.url spells the same name in Unicode: hosts are compared as written."
+ },
+ {
+  "id": "other-host-deploy",
+  "request_method": "GET",
+  "url": "https://kestrova.dev/honeypot-check",
+  "object_sha256": "3288a4b30e495b71951740c7298064441a75efae9ca5685ecf5462a912b21212",
+  "exercises": "resource.url names the deployment host behind the listed domain."
+ },
+ {
+  "id": "other-scheme",
+  "request_method": "GET",
+  "url": "https://businessdayapi.com/v1/check",
+  "object_sha256": "9e9305f8a2552718bcbcd8e26f6c012cb064a2bfe69dbc6fa1187d1abdb3dc2d",
+  "exercises": "Same host and path, resource.url says http for a request made over https."
+ },
+ {
+  "id": "no-version",
+  "request_method": "GET",
+  "url": "https://indo-news-api.vercel.app/briefing",
+  "object_sha256": "70cb245d8a71e641137b12797735bd81f70cc1ce284b070470c68a18dd5cd6ea",
+  "exercises": "A 402 with a JSON body that declares no x402Version and no PAYMENT-REQUIRED header."
+ },
+ {
+  "id": "v2-no-resource-url",
+  "request_method": "GET",
+  "url": "https://netintel.dev/domain/vet",
+  "object_sha256": "c4ac19e53831b3c3de3c2645b04fdfaa3914e79c0167454af3c8b7f71895acec",
+  "exercises": "x402Version 2 with accepts[] and payTo, and no resource member."
+ },
+ {
+  "id": "named-url-unreadable",
+  "request_method": "POST",
+  "url": "https://agents.digital-energy.io/v1/rpc",
+  "object_sha256": "b6c266a4c5424c543910d0bb97796d04c6ff648d178560106b62cc1f7b71e57a",
+  "exercises": "resource.url is a bare name (\"digital-energy-rpc\"), neither an absolute URL nor an absolute path."
+ },
+ {
+  "id": "uniform-signals",
+  "request_method": "GET",
+  "url": "https://api.cabalspy.xyz/v1/signals",
+  "object_sha256": "7e0b169b85798360c0e49e5f4dedc59431dcb36e82c250f03a7d8e3fe4aa9c3f",
+  "exercises": "Uniform challenge: one of three endpoints of a gate that answers every endpoint with the same document."
+ },
+ {
+  "id": "uniform-wallets",
+  "request_method": "GET",
+  "url": "https://api.cabalspy.xyz/v1/wallets",
+  "object_sha256": "5ac50042fa775696149181aefc87f0fe1eb058651c2b17b0b7354b65772f0ece",
+  "exercises": "Uniform challenge, second endpoint."
+ },
+ {
+  "id": "uniform-tokens-stats",
+  "request_method": "GET",
+  "url": "https://api.cabalspy.xyz/v1/tokens/stats",
+  "object_sha256": "d3de478deab6a45a77327140944fa9873c2b0df22cc434d8aeccde01daebcb5f",
+  "exercises": "Uniform challenge, third endpoint."
+ }
+]

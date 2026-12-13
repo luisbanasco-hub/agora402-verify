@@ -1,0 +1,1 @@
+{"codigo_http":402,"content_type":"application/json","cuerpo":"{\"error\": {\"code\": \"402\", \"message\": \"Payment required\"}}","payment_required":null,"v":"crudo402/v1"}
