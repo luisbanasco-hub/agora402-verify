@@ -1,0 +1,46 @@
+{
+  "note": "Synthetic carrier vectors (no real seller). Each case is one 402 response; `expect` is the grading under the carrier rule discussed in x402-foundation/x402#4563: a carrier counts only if it parses as a challenge with a nonempty accepts[]; a PAYMENT-REQUIRED header that base64-decodes to non-JSON fails the challenge check with reason header_malformed, not as absent terms.",
+  "vectors": [
+    {
+      "name": "valid_v2_header_error_only_json_body",
+      "status": 402,
+      "headers": {
+        "PAYMENT-REQUIRED": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9zZWxsZXIuZXhhbXBsZS9kYXRhIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzIiwiYXNzZXQiOiIweDgzMzU4OWZDRDZlRGI2RTA4ZjRjN0MzMkQ0ZjcxYjU0YmRBMDI5MTMiLCJwYXlUbyI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMSIsImFtb3VudCI6IjEwMDAwIiwibWF4VGltZW91dFNlY29uZHMiOjYwfV19",
+        "Content-Type": "application/json"
+      },
+      "body": "{\"error\":\"Payment required to access this resource.\"}",
+      "expect": {
+        "terms_present": "header_only",
+        "challenge_check": "pass",
+        "carrier": "header"
+      }
+    },
+    {
+      "name": "header_base64_not_json",
+      "status": 402,
+      "headers": {
+        "PAYMENT-REQUIRED": "cGF5bWVudCByZXF1aXJlZA==",
+        "Content-Type": "text/plain"
+      },
+      "body": "Payment Required",
+      "expect": {
+        "terms_present": "none",
+        "challenge_check": "fail",
+        "reason": "header_malformed"
+      }
+    },
+    {
+      "name": "no_header_error_only_json_body",
+      "status": 402,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"error\":\"Payment required to access this resource.\"}",
+      "expect": {
+        "terms_present": "none",
+        "challenge_check": "not_established",
+        "reason": "no_challenge_document"
+      }
+    }
+  ]
+}
