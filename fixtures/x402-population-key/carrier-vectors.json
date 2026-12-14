@@ -1,5 +1,5 @@
 {
-  "note": "Synthetic carrier vectors (no real seller). Each case is one 402 response; `expect` is the grading under the carrier rule discussed in x402-foundation/x402#4563: a carrier counts only if it parses as a challenge with a nonempty accepts[]; a PAYMENT-REQUIRED header that base64-decodes to non-JSON fails the challenge check with reason header_malformed, not as absent terms.",
+  "note": "Synthetic carrier vectors (no real seller). Each case is one 402 response; `expect` is the grading under the carrier rule discussed in x402-foundation/x402#4563: a carrier counts only if it parses as a challenge with a nonempty accepts[]; a PAYMENT-REQUIRED header that base64-decodes to non-JSON is header_malformed and fails the challenge check with reason header_not_json, not as absent terms.",
   "vectors": [
     {
       "name": "valid_v2_header_error_only_json_body",
@@ -25,8 +25,9 @@
       "body": "Payment Required",
       "expect": {
         "terms_present": "none",
+        "header_state": "header_malformed",
         "challenge_check": "fail",
-        "reason": "header_malformed"
+        "reason": "header_not_json"
       }
     },
     {
