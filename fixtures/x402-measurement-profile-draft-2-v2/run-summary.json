@@ -1,0 +1,132 @@
+{
+  "note": "Counts only. The 9,402 observations behind them are not published here; each one is a line of the sealed run below, so they can be published later and checked against this root.",
+  "fixture": "agora402-sealed-fixture/v2",
+  "run": "c-20261213T032008Z",
+  "merkle_root": "352948a0a0c029381c8c4353c37bcfce6eafc2f9e27f5d3b31d4c1de7d710589",
+  "closing_line_sha256": "be770a168b7818cab7d89766b15eb158e3ebefaad1ceaa83fe86cc6301652dc9",
+  "reducer": "summarizeHttp() of x402 PR #4563 at 1ccf03d25784d16736bd1da6ad25fba79c3ed14d, unmodified",
+  "method": {
+    "id": "x402-http-envelope/draft-2",
+    "request_method": "GET",
+    "timeout_ms": 8000,
+    "redirects": "manual",
+    "retries": 0,
+    "payment_expected": true
+  },
+  "summary": {
+    "schema": "x402-http-envelope/draft-2",
+    "size": 9402,
+    "checks": [
+      {
+        "id": "x402.availability",
+        "level": "passive",
+        "checked": 9399,
+        "failed": 194,
+        "not_measured": 3,
+        "coverage": "partial"
+      },
+      {
+        "id": "x402.challenge-correctness",
+        "level": "passive",
+        "checked": 8845,
+        "failed": 4521,
+        "not_measured": 557,
+        "coverage": "partial"
+      }
+    ],
+    "terms_source": "mixed",
+    "terms_source_counts": {
+      "header": 2262,
+      "body": 8,
+      "both": 2062,
+      "none": 668,
+      "unobserved": 4402
+    },
+    "terms_conflicts": 1
+  },
+  "availability": {
+    "pass:http_response": 9205,
+    "fail:connection": 145,
+    "fail:timeout": 49,
+    "not_measured:capture_unavailable": 3
+  },
+  "challenge_correctness": {
+    "fail:status_not_402": 3845,
+    "not_measured:no_http_response": 194,
+    "pass:canonical_header_core_readable": 4324,
+    "fail:header_field_issues": 613,
+    "not_measured:header_unavailable": 360,
+    "fail:header_absent": 63,
+    "not_measured:capture_unavailable": 3
+  },
+  "status": {
+    "200": 25,
+    "301": 6,
+    "308": 46,
+    "400": 33,
+    "401": 3,
+    "402": 5360,
+    "403": 3196,
+    "404": 246,
+    "406": 1,
+    "410": 192,
+    "502": 14,
+    "503": 75,
+    "530": 8,
+    "null": 197
+  },
+  "hosts": {
+    "population": 1145,
+    "answering_403": 464
+  },
+  "header_field_issues": {
+    "-": 8789,
+    "accepts[].amount": 581,
+    "resource.url": 12,
+    "x402Version,resource.url,accepts[].amount": 13,
+    "x402Version,resource.url": 3,
+    "accepts[].amount,accepts[].maxTimeoutSeconds": 4
+  },
+  "terms_agreement": {
+    "unobserved": 4402,
+    "not_comparable": 2938,
+    "match": 2061,
+    "conflict": 1
+  },
+  "resource_url_matches_request": {
+    "null": 5078,
+    "true": 4075,
+    "false": 249
+  },
+  "mapping": {
+    "no_response_error": "tiempo_agotado -> timeout; error_de_red -> connection (the probe does not split dns/tls/connection)",
+    "redacted_402": "outcome response, status 402, header and body unobserved: the stored object was redacted, so it is not the captured bytes",
+    "answered_on_retry": "outcome unavailable: the pinned method has retries 0",
+    "non_402": "header and body unobserved: the probe keeps the full response only for a 402"
+  },
+  "terms_present": {
+    "how": "Every 402 of the run with a stored object, any request method. A carrier counts only if it is a JSON object with a nonempty accepts[]: PAYMENT-REQUIRED read as base64 of UTF-8 JSON, the body as JSON.",
+    "hop": "body_only_declared_hop: the run line of that response carries a via or x-cache header. body_only_no_declared_evidence: it carries neither. server and cf-ray alone do not count. A declared hop does not show that the hop removed anything.",
+    "both": 6000,
+    "header_only": 2316,
+    "body_only": 50,
+    "none": 24,
+    "body_only_declared_hop": 13,
+    "body_only_no_declared_evidence": 37,
+    "body_only_by_body_version": {
+      "1": {
+        "declared_hop": 4,
+        "no_declared_evidence": 25
+      },
+      "2": {
+        "declared_hop": 9,
+        "no_declared_evidence": 11
+      },
+      "unknown": {
+        "declared_hop": 0,
+        "no_declared_evidence": 1
+      }
+    }
+  },
+  "signed_with_production_key": true
+}

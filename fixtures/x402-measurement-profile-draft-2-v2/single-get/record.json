@@ -1,0 +1,71 @@
+{
+  "summary": "Agora402: one sealed unpaid GET probe under x402-http-envelope/draft-2.",
+  "signed_with": "did:web:agora402.com#llave-1",
+  "pointer": {
+    "uri": "https://raw.githubusercontent.com/luisbanasco-hub/agora402-verify/main/fixtures/x402-measurement-profile-draft-2-v2/single-get/record.json",
+    "sha256": "789a4308932479997e26280259a1d67af357a9ad1d40ea59fc833317ac5576d4"
+  },
+  "record": {
+    "profile": "x402-measurement-profile/draft-2",
+    "kid": "did:web:agora402.com#llave-1",
+    "definition": {
+      "probe_level": "unpaid_request",
+      "unit": "resource",
+      "population": {
+        "uri": "https://raw.githubusercontent.com/luisbanasco-hub/agora402-verify/main/fixtures/x402-measurement-profile-draft-2-v2/single-get/population.json",
+        "sha256": "ae09c94da409fa73deabdcb2923ff68f0fffa11c4e4c5ba45c0a8bada08e7394",
+        "size": 1
+      },
+      "as_of": "2026-12-13T03:42:55Z",
+      "terms_source": "both",
+      "method": {
+        "uri": "https://raw.githubusercontent.com/luisbanasco-hub/agora402-verify/main/fixtures/x402-measurement-profile-draft-2-v2/single-get/method.json",
+        "sha256": "4a4f106b5672d40aed9ea4bacd5765ddf85b2234de2c606eda5be5e7dd90b068"
+      },
+      "observations": {
+        "uri": "https://raw.githubusercontent.com/luisbanasco-hub/agora402-verify/main/fixtures/x402-measurement-profile-draft-2-v2/single-get/observations.json",
+        "sha256": "e9d48408f822e471d964b0c1b170a60ac8e7a382c8645affb6b5d21d2a127eb4"
+      }
+    },
+    "checks": [
+      {
+        "id": "x402.availability",
+        "level": "passive",
+        "checked": 1,
+        "failed": 0
+      },
+      {
+        "id": "x402.challenge-correctness",
+        "level": "passive",
+        "checked": 1,
+        "failed": 0
+      }
+    ],
+    "not_measured": [
+      {
+        "id": "x402.payto-nonzero",
+        "level": "passive"
+      },
+      {
+        "id": "x402.replay-protection",
+        "level": "permissioned"
+      },
+      {
+        "id": "x402.settle-idempotency",
+        "level": "permissioned"
+      },
+      {
+        "id": "x402.payto-key-storage",
+        "level": "permissioned"
+      }
+    ],
+    "signature": "ed25519:AM8mqQrRtBGYCkOVJOdhQXPjIgrNhc/sokl0cMyXaFZwaetfSvN/M4KxGGZTPWVluYkAgvKBZgEXhnqZwK3OBg=="
+  },
+  "expect": {
+    "verdict": "valid"
+  },
+  "replay_expect": {
+    "verdict": "reproduced",
+    "scope": "two_unpaid_http_checks_only"
+  }
+}

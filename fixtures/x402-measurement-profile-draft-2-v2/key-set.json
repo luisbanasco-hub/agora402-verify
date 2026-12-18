@@ -1,0 +1,10 @@
+{
+  "keys": [
+    {
+      "kid": "did:web:agora402.com#llave-1",
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "d8Rv7zfvSu3SAqXszKo4YZtUQzrEcdFoPZcRnbd020k"
+    }
+  ]
+}
